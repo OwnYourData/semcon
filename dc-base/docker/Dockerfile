@@ -1,8 +1,14 @@
 # Basis per Digest gepinnt, nicht per beweglichem Tag (CC-ADR 0015).
 # Der Digest ist der Index der Multi-Arch-Liste, aus der Registry gelesen
-# am 11.09.2026 mit 'docker buildx imagetools inspect ruby:3.3.8'. Er wird
-# beim bewussten Anheben der Basis ausgetauscht, in einem eigenen Commit.
-FROM ruby:3.3.8@sha256:3e0e01e30c20e1e3546c696ac8d7226fc93a34bbbd0b29eb6edb97ca49bf2ba8
+# am 07.12.2026 fuer 'ruby:3.3.14-bookworm'. Er wird beim bewussten Anheben
+# der Basis ausgetauscht, in einem eigenen Commit.
+# 3.3.14 schliesst CVE-2026-132825 und sechs weitere Speicherfehler in Regexp
+# und String-Gross/Kleinschreibung (Ruby-Advisory 18.11.2026). Ausdruecklich
+# '-bookworm': der Tag ohne Suffix folgt der jeweils aktuellen Debian-Version;
+# ein Wechsel auf trixie benennt Pakete um (libpng16-16 u. a.), die die
+# abgeleiteten Images per apt nachinstallieren, und gehoert nicht in einen
+# Sicherheits-Patch.
+FROM ruby:3.3.14-bookworm@sha256:ee10e54a2f6f8c726fc9bcccd1a1fc130117533a9442618c9ac7c2b753d58a9a
 LABEL org.opencontainers.image.authors="Christoph Fabianek <christoph@ownyourdata.eu>"
 WORKDIR /usr/src/app
 # WORKDIR setzt keine gleichnamige Variable. Hier stand deshalb jahrelang

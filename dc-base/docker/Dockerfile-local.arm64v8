@@ -1,4 +1,4 @@
-FROM arm64v8/ruby:3.3.8-slim
+FROM arm64v8/ruby:3.3.14-slim-bookworm
 LABEL maintainer="Christoph Fabianek <christoph@ownyourdata.eu>"
 
 WORKDIR /usr/src/app
